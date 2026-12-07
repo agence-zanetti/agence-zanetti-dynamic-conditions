@@ -1,6 +1,6 @@
 # Veille hebdomadaire
 
-Dernier relevé : 2026-11-30
+Dernier relevé : 2026-12-07
 
 | Élément | Version relevée |
 |---|---|
@@ -14,18 +14,15 @@ Résultat : **aucun problème critique ni important**. Les points mineurs déjà
 
 **Audit incomplet sur deux points** (voir « Limites de l'audit »).
 
-## Ce qui a changé depuis le 2026-11-23
+## Ce qui a changé depuis le 2026-11-30
 
-- Elementor 4.4.1 → 4.4.2 et Elementor Pro 4.4.1 → 4.4.2. WordPress (7.1.5) et le plugin d'origine (1.7.5) n'ont pas changé. Le code du fork n'a pas changé non plus.
-- Compatibilité avec Elementor 4.4.2 vérifiée dans le code téléchargé sur wordpress.org (comparaison avec la 4.4.1) :
-  - les fichiers modifiés concernent l'assistant de démarrage, « Agent Ready », le rendu Markdown, MCP, la fenêtre des médias de l'éditeur (WordPress 7.2) et le tableau de bord ;
-  - aucun ne touche ce que le fork utilise : les crochets (`elementor/element/...after_section_end`, `elementor/frontend/before_render` et `after_render`, `elementor/dynamic_tags/register`, `elementor/editor/before_enqueue_styles`, `elementor/preview/enqueue_styles`), les types de contrôles, la classe `Tag`, le module des balises dynamiques, `is_edit_mode()` et `is_preview_mode()` sont identiques.
-- Changelogs lus : Elementor 4.4.2 corrige le cache Markdown, une redirection vers la connexion avec « Agent Ready » et le sélecteur d'icônes SVG ; Elementor Pro 4.4.2 corrige les cases à cocher des formulaires Atomic. Rien ne concerne les contrôles, les balises dynamiques ou le rendu utilisés par le fork.
+- **Aucune nouvelle version** : WordPress 7.1.5, Elementor 4.4.2, Elementor Pro 4.4.2 et Dynamic Conditions d'origine 1.7.5 sont identiques à la semaine dernière. Le code du fork n'a pas changé non plus.
+- La vérification de compatibilité faite le 2026-11-30 avec Elementor 4.4.2 reste donc valable.
 
 ## Points audités
 
-- Failles publiques de Dynamic Conditions (Patchstack, WPScan, NVD) : toujours une seule, CVE-2025-22642 (XSS, versions ≤ 1.7.4). **Corrigée dans le fork** : les trois sorties concernées sont échappées (`includes/class-public.php` lignes 116, 122 et 129). Vérifié à nouveau le 2026-11-30 en comparant les versions 1.7.4 et 1.7.5 d'origine téléchargées sur wordpress.org.
-- Failles Elementor récentes (NVD, publiées depuis le 16 novembre) : aucune nouvelle faille d'Elementor ou d'Elementor Pro cette semaine. Rappel des failles connues :
+- Failles publiques de Dynamic Conditions (Patchstack, WPScan, NVD) : toujours une seule, CVE-2025-22642 (XSS, versions ≤ 1.7.4). **Corrigée dans le fork** : les trois sorties concernées sont échappées (`includes/class-public.php` lignes 116, 122 et 129). Vérifié à nouveau le 2026-12-07 (Patchstack, WPScan et NVD consultés : rien de nouveau ; correctif toujours présent dans le code du fork).
+- Failles Elementor récentes (NVD, publiées du 23 novembre au 7 décembre) : aucune nouvelle faille d'Elementor ou d'Elementor Pro. Les failles publiées concernent uniquement des extensions tierces pour Elementor (Essential Addons, Happy Addons, Element Pack, etc.), sans lien avec le fork. Rappel des failles connues :
   - CVE-2026-109878 : faille XSS d'Elementor jusqu'à la 4.4.0, **corrigée en 4.4.1**. Elle ne concerne pas les fonctions utilisées par le fork, mais **les sites doivent être au moins en Elementor 4.4.1 (idéalement 4.4.2)**.
   - CVE-2026-2307 (fuite de données utilisateurs, Elementor ≤ 4.0.5) et CVE-2026-104718 (XSS, Elementor < 4.3.6) : anciennes versions, sans lien avec le fork.
 - Relecture ligne par ligne des 8 fichiers PHP, du fichier JS et du fichier de publication GitHub : XSS, données du visiteur, nonce et droits d'accès, SQL, exécution de code, fuite d'information, mise à jour automatique, appels réseau, JavaScript.
@@ -35,7 +32,7 @@ Résultat : **aucun problème critique ni important**. Les points mineurs déjà
   - JavaScript : pas d'`innerHTML`, pas d'`eval`.
 - Fichiers embarqués : aucune bibliothèque tierce dans le dépôt.
 - Secrets : aucun mot de passe, jeton ou clé dans le dépôt ni dans son historique.
-- Outils : `php -l` sans erreur. PHPCS (WordPress.Security, WordPress.DB, phpcs-security-audit) : mêmes résultats que la semaine dernière (relancé le 2026-11-30), seulement des faux positifs ou les points mineurs ci-dessous.
+- Outils : `php -l` sans erreur. PHPCS (WordPress.Security, WordPress.DB, phpcs-security-audit) : mêmes résultats que la semaine dernière (relancé le 2026-12-07), seulement des faux positifs ou les points mineurs ci-dessous.
 
 ## Points mineurs (pas de correction)
 
@@ -48,5 +45,5 @@ Résultat : **aucun problème critique ni important**. Les points mineurs déjà
 
 ## Limites de l'audit
 
-- La fiche Wordfence de Dynamic Conditions n'a pas pu être lue (page vide pour les robots). Patchstack, WPScan et NVD ont bien été consultés et concordent : une seule faille, corrigée.
+- La fiche Wordfence de Dynamic Conditions n'a pas pu être lue (page vide pour les robots, encore le 2026-12-07). Patchstack, WPScan et NVD ont bien été consultés et concordent : une seule faille, corrigée.
 - Elementor Pro est payant, donc son code ne peut pas être téléchargé. Les fonctions Pro utilisées par le fork (balise `numberposts`, filtrage des popups) ont été vérifiées seulement à partir du changelog public, pas dans le code.
